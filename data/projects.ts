@@ -185,7 +185,7 @@ export const projects: readonly Project[] = [
     name: "Keyword Tracker",
     description: "What if the rank table is the chart?",
     topics: ["tools"],
-    liveUrl: "https://keyword-tracker-nine.vercel.app",
+    liveUrl: "https://denys-keyword-tracker.vercel.app",
     repoUrl: "https://github.com/sergushkincom/keyword-tracker",
     image: "/cards/card-keyword-tracker.jpg",
     imageAlt:
