@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Footer } from "@/components/footer";
 import { Gallery, GalleryFallback } from "@/components/gallery";
 import { Header } from "@/components/header";
-import { projects } from "@/data/projects";
+import { projectPath, projects } from "@/data/projects";
 import { getSiteUrl, siteDescription, siteName } from "@/lib/site";
 
 const jsonLd = {
@@ -23,7 +23,7 @@ const jsonLd = {
       "@type": "ListItem",
       position: index + 1,
       name: project.name,
-      url: project.liveUrl,
+      url: `${getSiteUrl()}${projectPath(project.slug)}`,
     })),
   },
 };

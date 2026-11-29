@@ -2,7 +2,7 @@
 
 ## Goals
 
-One static page that shows every live prototype from the profile README, with the same topic groups. Filters are multi-select, counted, keyboard accessible, and written into the URL. Each card opens the live demo and the repo.
+A static gallery of every live prototype from the profile README, with the same topic groups. Filters are multi-select, counted, keyboard accessible, and written into the URL. Each card opens a page for that prototype. The live demo and the repo stay available.
 
 ## Audience
 
@@ -16,6 +16,8 @@ Denys, and anyone who wants to open a prototype instead of reading a list: hirin
 - The selected filter is a pill that slides from chip to chip. The slide is instant when the visitor prefers reduced motion.
 - On hover or keyboard focus the card strip slides up over the one-line description and topic dots, and the image scales slightly. Touch screens leave the description visible. Motion turns off when the visitor prefers reduced motion.
 - The README opens with a still of the gallery and a short clip of the topic filters.
+- Each prototype has a page at `/p/<slug>`. The gallery card opens it. The live demo and the repository stay on the card and on the page.
+- Sharing a project link uses that prototype’s card as the Open Graph and Twitter image. The home page keeps its own preview.
 
 ## Next
 
