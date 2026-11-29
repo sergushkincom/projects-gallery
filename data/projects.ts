@@ -52,6 +52,16 @@ export function topicLabel(id: TopicId): string {
   return topics.find((topic) => topic.id === id)?.label ?? id;
 }
 
+export function getProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function projectPath(slug: string): string {
+  return `/p/${slug}`;
+}
+
+export const cardSize = { width: 1440, height: 900 } as const;
+
 export const projects: readonly Project[] = [
   {
     slug: "agentic-ui",
