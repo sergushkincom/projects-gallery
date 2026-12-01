@@ -212,4 +212,16 @@ export const projects: readonly Project[] = [
     imageAlt:
       "Screenshot of the grocery prototype with a first-order credit offer before the cart.",
   },
+  {
+    slug: "lade",
+    name: "Lade",
+    description:
+      "File transfer where nothing leaves your machine until you press send.",
+    topics: ["tools"],
+    liveUrl: "https://lade-ten.vercel.app",
+    repoUrl: "https://github.com/sergushkincom/lade",
+    image: "/cards/card-lade.jpg",
+    imageAlt:
+      "Screenshot of Lade: a new transfer with a drop zone and delivery settings for expiry, password, and download limit.",
+  },
 ];
