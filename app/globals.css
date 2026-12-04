@@ -199,6 +199,41 @@ html[data-topics~="tools"] [data-project~="tools"] {
   }
 }
 
+/* The card image and the project hero share one view-transition name.
+   The group moves and scales; the old snapshot stays hidden so it reads
+   as one picture. Browsers without the API ignore these rules.
+   Reduced-motion reset adapted from the Next.js view transitions guide
+   (MIT): https://nextjs.org/docs/app/guides/view-transitions */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.morph) {
+  z-index: 1;
+  animation-duration: 400ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-image-pair(.morph),
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.morph) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* The name bar stays put. On a real pointer the rest of the strip sits below
    the card until hover or keyboard focus, then slides up. Touch keeps it open. */
 .project-card-strip {
