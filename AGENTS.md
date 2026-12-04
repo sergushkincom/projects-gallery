@@ -30,3 +30,5 @@ Request the live URL. Keep it only when the final response is 200. Skip healthca
 ## Look
 
 Paper background, serif name, poster cards, quiet motion. Honor `prefers-reduced-motion`. Do not drop a WebGL shader on the page. Use the shadcn components that are already here, and semantic colors in `app/globals.css`.
+
+Opening a project morphs that card’s image into the hero on `/p/<slug>`. The shared name is `project-<slug>` on `ProjectPoster`. Do not set `view-transition-name` in CSS, or a hidden gallery card and the hero can collide. No animation library for this morph.

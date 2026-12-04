@@ -18,6 +18,7 @@ Denys, and anyone who wants to open a prototype instead of reading a list: hirin
 - The README opens with a still of the gallery and a short clip of the topic filters.
 - Each prototype has a page at `/p/<slug>`. The gallery card opens it. The live demo and the repository stay on the card and on the page.
 - Sharing a project link uses that prototype’s card as the Open Graph and Twitter image. The home page keeps its own preview.
+- Opening a prototype grows its card image into the large picture on the page. Back shrinks that picture into the same card. The move is instant when the visitor prefers reduced motion, and browsers without view transitions just change pages.
 
 ## Next
 

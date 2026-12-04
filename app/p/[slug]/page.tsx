@@ -1,10 +1,10 @@
 import { ArrowUpRightIcon, GitBranchIcon } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Footer } from "@/components/footer";
+import { ProjectPoster } from "@/components/project-poster";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -132,7 +132,7 @@ async function ProjectBody({ params }: Props) {
       />
       <div className="flex flex-col gap-10">
         <div className="flex max-w-3xl flex-col gap-6">
-          <Link href="/" className={`${textLink} self-start text-sm`}>
+          <Link href="/" prefetch={true} className={`${textLink} self-start text-sm`}>
             All prototypes
           </Link>
           <div className="flex flex-col gap-4">
@@ -181,15 +181,13 @@ async function ProjectBody({ params }: Props) {
             </Button>
           </div>
         </div>
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          width={cardSize.width}
-          height={cardSize.height}
-          priority
-          sizes="(min-width: 1400px) 1352px, 100vw"
-          className="h-auto w-full rounded-xl bg-card ring-1 ring-foreground/10"
-        />
+        <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+          <ProjectPoster
+            project={project}
+            priority
+            sizes="(min-width: 1400px) 1352px, 100vw"
+          />
+        </div>
       </div>
     </>
   );
