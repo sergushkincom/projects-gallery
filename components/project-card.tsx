@@ -1,16 +1,10 @@
 "use client";
 
 import { ArrowUpRightIcon, GitBranchIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "cn";
-import {
-  cardSize,
-  projectPath,
-  topicLabel,
-  type Project,
-  type TopicId,
-} from "@/data/projects";
+import { projectPath, topicLabel, type Project, type TopicId } from "@/data/projects";
+import { ProjectPoster } from "@/components/project-poster";
 import { Button } from "@/components/ui/button";
 
 const iconButton =
@@ -32,17 +26,15 @@ export function ProjectCard({
 }) {
   return (
     <article className="project-card group/card relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        width={cardSize.width}
-        height={cardSize.height}
+      <ProjectPoster
+        project={project}
         priority={priority}
         sizes="(min-width: 768px) 42rem, 100vw"
-        className="project-card-image block h-auto w-full"
+        className="project-card-image"
       />
       <Link
         href={projectPath(project.slug)}
+        prefetch={true}
         className="project-card-link absolute inset-0 z-10 rounded-xl outline-none"
       >
         <span className="sr-only">{project.name}</span>
