@@ -91,7 +91,7 @@ export const projects: readonly Project[] = [
     name: "Workflow canvas",
     description: "A ticket flow that stops and asks when it is not sure.",
     topics: ["agentic"],
-    liveUrl: "https://denys-workflow-canvas.vercel.app/experiments/workflow-canvas",
+    liveUrl: "https://workflow-canvas.pages.dev",
     repoUrl: "https://github.com/sergushkincom/workflow-canvas",
     image: "/cards/card-workflow-canvas.jpg",
     imageAlt:
@@ -103,7 +103,7 @@ export const projects: readonly Project[] = [
     description:
       "Notes an AI grouped, with the low-confidence ones marked so you can overrule them.",
     topics: ["agentic"],
-    liveUrl: "https://denys-knowledge-atlas.vercel.app",
+    liveUrl: "https://knowledge-atlas-abj.pages.dev",
     repoUrl: "https://github.com/sergushkincom/knowledge-atlas",
     image: "/cards/card-knowledge-atlas.jpg",
     imageAlt:
@@ -125,7 +125,7 @@ export const projects: readonly Project[] = [
     name: "Agentic UX Lab",
     description: "Interaction experiments for AI software, built in code.",
     topics: ["agentic"],
-    liveUrl: "https://agentic-ux-lab.vercel.app",
+    liveUrl: "https://agentic-ux-lab.pages.dev",
     repoUrl: "https://github.com/sergushkincom/agentic-ux-lab",
     image: "/cards/card-agentic-ux-lab.jpg",
     imageAlt:
@@ -195,7 +195,7 @@ export const projects: readonly Project[] = [
     name: "Keyword Tracker",
     description: "What if the rank table is the chart?",
     topics: ["tools"],
-    liveUrl: "https://denys-keyword-tracker.vercel.app",
+    liveUrl: "https://keyword-tracker-b3d.pages.dev",
     repoUrl: "https://github.com/sergushkincom/keyword-tracker",
     image: "/cards/card-keyword-tracker.jpg",
     imageAlt:
@@ -206,7 +206,7 @@ export const projects: readonly Project[] = [
     name: "Grocery first order",
     description: "What if a new customer saw the deal before building the cart?",
     topics: ["tools"],
-    liveUrl: "https://grocery-first-order-prototype.vercel.app",
+    liveUrl: "https://grocery-first-order-prototype.pages.dev",
     repoUrl: "https://github.com/sergushkincom/grocery-first-order-prototype",
     image: "/cards/card-grocery-first-order-prototype.jpg",
     imageAlt:
