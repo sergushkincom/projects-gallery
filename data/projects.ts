@@ -80,7 +80,7 @@ export const projects: readonly Project[] = [
     name: "Because",
     description: "A battery console where every number comes with the reason.",
     topics: ["agentic"],
-    liveUrl: "https://battery-because.vercel.app",
+    liveUrl: "https://battery-because.pages.dev",
     repoUrl: "https://github.com/sergushkincom/battery-because",
     image: "/cards/card-battery-because.jpg",
     imageAlt:
@@ -160,7 +160,7 @@ export const projects: readonly Project[] = [
     description:
       "Six navigation layers on one ERP screen, and one rule so they agree.",
     topics: ["erp"],
-    liveUrl: "https://erp-navigation-concept.vercel.app",
+    liveUrl: "https://erp-navigation-concept.pages.dev",
     repoUrl: "https://github.com/sergushkincom/erp-navigation-concept",
     image: "/cards/card-erp-navigation-concept.jpg",
     imageAlt:
@@ -172,7 +172,7 @@ export const projects: readonly Project[] = [
     description:
       "Which Munich-area startups have fresh money, an open role, and a reason to talk now?",
     topics: ["erp"],
-    liveUrl: "https://funding-radar-two.vercel.app",
+    liveUrl: "https://funding-radar-4zo.pages.dev",
     repoUrl: "https://github.com/sergushkincom/funding-radar",
     image: "/cards/card-funding-radar.jpg",
     imageAlt:
@@ -218,7 +218,7 @@ export const projects: readonly Project[] = [
     description:
       "File transfer where nothing leaves your machine until you press send.",
     topics: ["tools"],
-    liveUrl: "https://lade-ten.vercel.app",
+    liveUrl: "https://lade-3ev.pages.dev",
     repoUrl: "https://github.com/sergushkincom/lade",
     image: "/cards/card-lade.jpg",
     imageAlt:
