@@ -69,7 +69,7 @@ export const projects: readonly Project[] = [
     description:
       "What the agent is doing, how sure it is, and where a person can take the work back.",
     topics: ["agentic"],
-    liveUrl: "https://agentic-ui-docs.vercel.app",
+    liveUrl: "https://agentic-ui-2j6.pages.dev",
     repoUrl: "https://github.com/sergushkincom/agentic-ui",
     image: "/cards/card-agentic-ui.jpg",
     imageAlt:
@@ -114,7 +114,7 @@ export const projects: readonly Project[] = [
     name: "Permission rings",
     description: "How far a scheduling agent may go with other people’s time.",
     topics: ["agentic"],
-    liveUrl: "https://permission-rings.vercel.app",
+    liveUrl: "https://permission-rings.pages.dev",
     repoUrl: "https://github.com/sergushkincom/permission-rings",
     image: "/cards/card-permission-rings.jpg",
     imageAlt:
@@ -136,7 +136,7 @@ export const projects: readonly Project[] = [
     name: "World Parts",
     description: "Find a spare part in a segmented 3D plant, room by room.",
     topics: ["spatial"],
-    liveUrl: "https://world-parts.vercel.app",
+    liveUrl: "https://world-parts.pages.dev",
     repoUrl: "https://github.com/sergushkincom/world-parts",
     image: "/cards/card-world-parts.jpg",
     imageAlt:
@@ -148,7 +148,7 @@ export const projects: readonly Project[] = [
     description:
       "Ask suppliers once, then approve every change with the old value, the new value, and the source.",
     topics: ["erp"],
-    liveUrl: "https://redline-supply-seven.vercel.app",
+    liveUrl: "https://redline-supply.pages.dev",
     repoUrl: "https://github.com/sergushkincom/redline-supply",
     image: "/cards/card-redline-supply.jpg",
     imageAlt:
@@ -184,7 +184,7 @@ export const projects: readonly Project[] = [
     description:
       "Whether one product is actually lower-impact, and which stage of its life makes the gap.",
     topics: ["erp"],
-    liveUrl: "https://impact-compare.vercel.app",
+    liveUrl: "https://impact-compare.pages.dev",
     repoUrl: "https://github.com/sergushkincom/impact-compare",
     image: "/cards/card-impact-compare.jpg",
     imageAlt:
