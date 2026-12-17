@@ -23,7 +23,7 @@ Denys, and anyone who wants to open a prototype instead of reading a list: hirin
 ## Next
 
 - Replace the four screenshots with designed cards when those exist.
-- Point the README live link at the production domain if Vercel assigns a different host than `projects-gallery-pi.vercel.app`.
+- Point the README live link at the production domain if it differs from `projects-gallery-16e.pages.dev`.
 
 ## Constraints
 
