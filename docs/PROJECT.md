@@ -12,12 +12,12 @@ Denys, and anyone who wants to open a prototype instead of reading a list: hirin
 
 - Thirteen prototypes whose live URLs return 200, grouped as Agentic UI & AI agents, 3D & spatial, ERP & B2B tools, and Small tools & experiments.
 - Designer cards where they exist. Real screenshots for Relative, Keyword Tracker, Grocery first order, and Lade.
-- Filter chips, layout animation, light and dark, and an Open Graph image.
+- Filter chips, layout animation, light and dark, and a static Open Graph image.
 - The selected filter is a pill that slides from chip to chip. The slide is instant when the visitor prefers reduced motion.
 - On hover or keyboard focus the card strip slides up over the one-line description and topic dots, and the image scales slightly. Touch screens leave the description visible. Motion turns off when the visitor prefers reduced motion.
 - The README opens with a still of the gallery and a short clip of the topic filters.
 - Each prototype has a page at `/p/<slug>`. The gallery card opens it. The live demo and the repository stay on the card and on the page.
-- Sharing a project link uses that prototype’s card as the Open Graph and Twitter image. The home page keeps its own preview.
+- Sharing a project link uses that prototype’s card as the Open Graph and Twitter image. The home page uses the static card at `/og-cover.png`.
 - Opening a prototype grows its card image into the large picture on the page. Back shrinks that picture into the same card. The move is instant when the visitor prefers reduced motion, and browsers without view transitions just change pages.
 
 ## Next
