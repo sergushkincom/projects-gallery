@@ -79,8 +79,8 @@ export default function Page({ params }: Props) {
           {siteName}
         </Link>
         <nav aria-label="Profile" className="flex shrink-0 items-center gap-4">
-          <a href="https://sergushkin.com" className={textLink}>
-            sergushkin.com
+          <a href="https://sergushkin.dev" className={textLink}>
+            sergushkin.dev
           </a>
           <a href="https://github.com/sergushkincom" className={textLink}>
             GitHub
@@ -118,7 +118,7 @@ async function ProjectBody({ params }: Props) {
     author: {
       "@type": "Person",
       name: siteName,
-      url: "https://sergushkin.com",
+      url: "https://sergushkin.dev",
     },
   };
 

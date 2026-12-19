@@ -14,7 +14,7 @@ const jsonLd = {
   author: {
     "@type": "Person",
     name: siteName,
-    url: "https://sergushkin.com",
+    url: "https://sergushkin.dev",
   },
   mainEntity: {
     "@type": "ItemList",

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: siteName,
-  authors: [{ name: siteName, url: "https://sergushkin.com" }],
+  authors: [{ name: siteName, url: "https://sergushkin.dev" }],
   creator: siteName,
   alternates: { canonical: "/" },
   openGraph: {
@@ -40,11 +40,28 @@ export const metadata: Metadata = {
     siteName,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "Denys Sergushkin. Live prototypes: an agent does part of the work, and a person stays in charge.",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteName} · Live prototypes`,
     description: siteDescription,
+    images: [
+      {
+        url: "/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "Denys Sergushkin. Live prototypes: an agent does part of the work, and a person stays in charge.",
+      },
+    ],
   },
   robots: { index: true, follow: true },
 };
