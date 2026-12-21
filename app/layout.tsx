@@ -80,6 +80,8 @@ const allowedTopics = JSON.stringify(
 
 const filterBoot = `(function(){try{var ok=${allowedTopics};var picked=[];var all=new URLSearchParams(location.search).getAll("topic");for(var i=0;i<all.length;i++){if(ok[all[i]]&&picked.indexOf(all[i])<0)picked.push(all[i])}if(!picked.length)return;document.documentElement.setAttribute("data-topics",picked.join(" "))}catch(e){}})();`;
 
+const searchBoot = `(function(){try{var q=(new URLSearchParams(location.search).get("q")||"").trim().toLowerCase();if(!q)return;var tokens=q.split(/\\s+/).filter(Boolean);if(!tokens.length)return;document.documentElement.setAttribute("data-query","1");var cards=document.querySelectorAll("[data-search]");for(var i=0;i<cards.length;i++){var hay=cards[i].getAttribute("data-search")||"";var match=true;for(var t=0;t<tokens.length;t++){if(hay.indexOf(tokens[t])<0){match=false;break}}if(!match)cards[i].setAttribute("data-search-hide","")}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -98,6 +100,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: filterBoot }}
         />
         <ThemeProvider>{children}</ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: searchBoot }} />
       </body>
     </html>
   );

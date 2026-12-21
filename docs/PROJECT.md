@@ -2,7 +2,7 @@
 
 ## Goals
 
-A static gallery of every live prototype from the profile README, with the same topic groups. Filters are multi-select, counted, keyboard accessible, and written into the URL. Each card opens a page for that prototype. The live demo and the repo stay available.
+A static gallery of every live prototype from the profile README, with the same topic groups. Filters are multi-select, counted, keyboard accessible, and written into the URL. Search sits next to the filters, matches name, description, and topic, and highlights the hits. Each card opens a page for that prototype. The live demo and the repo stay available.
 
 ## Audience
 
@@ -13,6 +13,7 @@ Denys, and anyone who wants to open a prototype instead of reading a list: hirin
 - Thirteen prototypes whose live URLs return 200, grouped as Agentic UI & AI agents, 3D & spatial, ERP & B2B tools, and Small tools & experiments.
 - Designer cards where they exist. Real screenshots for Relative, Keyword Tracker, Grocery first order, and Lade.
 - Filter chips, layout animation, light and dark, and a static Open Graph image.
+- Instant search next to the filters. `/` focuses the field. Escape clears the query, then leaves the field. Matching text in the name and description is marked on the cards. The grid reflows as results change, and the count updates at once. If nothing matches, Reset filters clears the search and the topics.
 - The selected filter is a pill that slides from chip to chip. The slide is instant when the visitor prefers reduced motion.
 - On hover or keyboard focus the card strip slides up over the one-line description and topic dots, and the image scales slightly. Touch screens leave the description visible. Motion turns off when the visitor prefers reduced motion.
 - The README opens with a still of the gallery and a short clip of the topic filters.
