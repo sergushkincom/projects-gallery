@@ -3,7 +3,14 @@
 import { ArrowUpRightIcon, GitBranchIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "cn";
-import { projectPath, topicLabel, type Project, type TopicId } from "@/data/projects";
+import {
+  projectPath,
+  queryTokens,
+  topicLabel,
+  type Project,
+  type TopicId,
+} from "@/data/projects";
+import { HighlightText } from "@/components/highlight-text";
 import { ProjectPoster } from "@/components/project-poster";
 import { Button } from "@/components/ui/button";
 
@@ -17,15 +24,27 @@ const tone: Record<TopicId, string> = {
   tools: "bg-topic-tools",
 };
 
+function topicMatches(topic: TopicId, query: string) {
+  const tokens = queryTokens(query);
+  if (tokens.length === 0) return false;
+  const haystack = `${topic} ${topicLabel(topic)}`.toLowerCase();
+  return tokens.some((token) => haystack.includes(token));
+}
+
 export function ProjectCard({
   project,
   priority,
+  query,
 }: {
   project: Project;
   priority: boolean;
+  query: string;
 }) {
   return (
-    <article className="project-card group/card relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+    <article
+      className="project-card group/card relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10"
+      data-query={query.trim() ? "" : undefined}
+    >
       <ProjectPoster
         project={project}
         priority={priority}
@@ -42,7 +61,7 @@ export function ProjectCard({
       <div className="project-card-strip pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-black text-white">
         <div className="flex h-(--project-card-bar) items-center gap-1.5 px-2.5">
           <h2 className="min-w-0 flex-1 truncate text-xs font-medium" translate="no">
-            {project.name}
+            <HighlightText text={project.name} query={query} />
           </h2>
           <div className="pointer-events-auto flex items-center gap-1.5">
             <Button
@@ -72,19 +91,23 @@ export function ProjectCard({
           </div>
         </div>
         <div className="flex items-center gap-2 px-2.5 pt-0.5 pb-2.5">
-          <ul className="flex shrink-0 items-center gap-1" aria-label="Topics">
+          <ul className="flex min-w-0 shrink-0 items-center gap-1" aria-label="Topics">
             {project.topics.map((topic) => (
               <li key={topic}>
                 <span
                   aria-hidden="true"
-                  className={cn("block size-1.5 rounded-full", tone[topic])}
+                  className={cn(
+                    "block size-1.5 rounded-full",
+                    tone[topic],
+                    topicMatches(topic, query) && "ring-2 ring-white",
+                  )}
                 />
                 <span className="sr-only">{topicLabel(topic)}</span>
               </li>
             ))}
           </ul>
           <p className="min-w-0 flex-1 truncate text-xs text-white/90">
-            {project.description}
+            <HighlightText text={project.description} query={query} />
           </p>
         </div>
       </div>

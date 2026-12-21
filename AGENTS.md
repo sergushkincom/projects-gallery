@@ -17,7 +17,7 @@ This is a one-page Next.js gallery of Denys Sergushkin’s live prototypes.
 - `data/projects.ts` is the only list. Name, description, topics, live URL, repo URL, image, alt.
 - Cards are `public/cards/card-<repo>.jpg`, 1280×640.
 - Topic ids are `agentic`, `spatial`, `erp`, `tools`. A new id also needs a `html[data-topics]` rule in `app/globals.css`.
-- The page is a static shell. Filters read `?topic=` in the browser. `app/layout.tsx` has a small boot script so a shared link does not flash the full grid.
+- The page is a static shell. Filters read `?topic=` and search reads `?q=` in the browser. `app/layout.tsx` has small boot scripts so a shared link does not flash the full grid.
 
 ## Before adding a project
 

@@ -130,7 +130,7 @@
   }
   html {
     @apply font-sans;
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 10rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -185,6 +185,26 @@ html[data-topics~="spatial"] [data-project~="spatial"],
 html[data-topics~="erp"] [data-project~="erp"],
 html[data-topics~="tools"] [data-project~="tools"] {
   display: block;
+}
+
+html[data-query] [data-search-hide] {
+  display: none;
+}
+
+.search-hit {
+  border-radius: 0.15em;
+  background: color-mix(in oklch, var(--ring) 38%, transparent);
+  color: inherit;
+}
+
+.project-card .search-hit {
+  padding-inline: 0.12em;
+  background: #f3efe4;
+  color: #241f1a;
+}
+
+#gallery-search::-webkit-search-cancel-button {
+  appearance: none;
 }
 
 @media (pointer: fine) {
@@ -246,7 +266,8 @@ html[data-topics~="tools"] [data-project~="tools"] {
   }
 
   .project-card:hover .project-card-strip,
-  .project-card:has(:focus-visible) .project-card-strip {
+  .project-card:has(:focus-visible) .project-card-strip,
+  .project-card[data-query] .project-card-strip {
     transform: translateY(0);
   }
 }

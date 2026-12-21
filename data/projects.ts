@@ -33,23 +33,53 @@ export function parseTopics(values: readonly string[]): TopicId[] {
   return topics.map((topic) => topic.id).filter((id) => wanted.has(id));
 }
 
-export function filterProjects(
-  list: readonly Project[],
-  selected: readonly TopicId[],
-): Project[] {
-  if (selected.length === 0) return [...list];
-  const wanted = new Set(selected);
-  return list.filter((project) =>
-    project.topics.some((topic) => wanted.has(topic)),
-  );
-}
-
 export function topicCount(id: TopicId): number {
   return projects.filter((project) => project.topics.includes(id)).length;
 }
 
 export function topicLabel(id: TopicId): string {
   return topics.find((topic) => topic.id === id)?.label ?? id;
+}
+
+export function queryTokens(query: string): string[] {
+  return query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+export function projectSearchText(project: Project): string {
+  return [
+    project.name,
+    project.slug,
+    project.description,
+    ...project.topics,
+    ...project.topics.map(topicLabel),
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+export function matchesQuery(project: Project, query: string): boolean {
+  const tokens = queryTokens(query);
+  if (tokens.length === 0) return true;
+  const haystack = projectSearchText(project);
+  return tokens.every((token) => haystack.includes(token));
+}
+
+export function filterProjects(
+  list: readonly Project[],
+  selected: readonly TopicId[],
+  query = "",
+): Project[] {
+  const byTopic =
+    selected.length === 0
+      ? [...list]
+      : list.filter((project) =>
+          project.topics.some((topic) => selected.includes(topic)),
+        );
+  return byTopic.filter((project) => matchesQuery(project, query));
 }
 
 export function getProject(slug: string): Project | undefined {
