@@ -99,7 +99,7 @@ export const projects: readonly Project[] = [
     description:
       "What the agent is doing, how sure it is, and where a person can take the work back.",
     topics: ["agentic"],
-    liveUrl: "https://agentic-ui-2j6.pages.dev",
+    liveUrl: "https://agentic-ui.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/agentic-ui",
     image: "/cards/card-agentic-ui.jpg",
     imageAlt:
@@ -110,7 +110,7 @@ export const projects: readonly Project[] = [
     name: "Because",
     description: "A battery console where every number comes with the reason.",
     topics: ["agentic"],
-    liveUrl: "https://battery-because.pages.dev",
+    liveUrl: "https://because.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/battery-because",
     image: "/cards/card-battery-because.jpg",
     imageAlt:
@@ -121,7 +121,7 @@ export const projects: readonly Project[] = [
     name: "Workflow canvas",
     description: "A ticket flow that stops and asks when it is not sure.",
     topics: ["agentic"],
-    liveUrl: "https://workflow-canvas.pages.dev",
+    liveUrl: "https://workflow.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/workflow-canvas",
     image: "/cards/card-workflow-canvas.jpg",
     imageAlt:
@@ -133,7 +133,7 @@ export const projects: readonly Project[] = [
     description:
       "Notes an AI grouped, with the low-confidence ones marked so you can overrule them.",
     topics: ["agentic"],
-    liveUrl: "https://knowledge-atlas-abj.pages.dev",
+    liveUrl: "https://atlas.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/knowledge-atlas",
     image: "/cards/card-knowledge-atlas.jpg",
     imageAlt:
@@ -144,7 +144,7 @@ export const projects: readonly Project[] = [
     name: "Permission rings",
     description: "How far a scheduling agent may go with other people’s time.",
     topics: ["agentic"],
-    liveUrl: "https://permission-rings.pages.dev",
+    liveUrl: "https://permission-rings.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/permission-rings",
     image: "/cards/card-permission-rings.jpg",
     imageAlt:
@@ -155,7 +155,7 @@ export const projects: readonly Project[] = [
     name: "Agentic UX Lab",
     description: "Interaction experiments for AI software, built in code.",
     topics: ["agentic"],
-    liveUrl: "https://agentic-ux-lab.pages.dev",
+    liveUrl: "https://lab.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/agentic-ux-lab",
     image: "/cards/card-agentic-ux-lab.jpg",
     imageAlt:
@@ -166,7 +166,7 @@ export const projects: readonly Project[] = [
     name: "World Parts",
     description: "Find a spare part in a segmented 3D plant, room by room.",
     topics: ["spatial"],
-    liveUrl: "https://world-parts.pages.dev",
+    liveUrl: "https://world-parts.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/world-parts",
     image: "/cards/card-world-parts.jpg",
     imageAlt:
@@ -178,7 +178,7 @@ export const projects: readonly Project[] = [
     description:
       "Ask suppliers once, then approve every change with the old value, the new value, and the source.",
     topics: ["erp"],
-    liveUrl: "https://redline-supply.pages.dev",
+    liveUrl: "https://redline.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/redline-supply",
     image: "/cards/card-redline-supply.jpg",
     imageAlt:
@@ -190,7 +190,7 @@ export const projects: readonly Project[] = [
     description:
       "Six navigation layers on one ERP screen, and one rule so they agree.",
     topics: ["erp"],
-    liveUrl: "https://erp-navigation-concept.pages.dev",
+    liveUrl: "https://erp-nav.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/erp-navigation-concept",
     image: "/cards/card-erp-navigation-concept.jpg",
     imageAlt:
@@ -202,7 +202,7 @@ export const projects: readonly Project[] = [
     description:
       "Which Munich-area startups have fresh money, an open role, and a reason to talk now?",
     topics: ["erp"],
-    liveUrl: "https://funding-radar-4zo.pages.dev",
+    liveUrl: "https://funding-radar.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/funding-radar",
     image: "/cards/card-funding-radar.jpg",
     imageAlt:
@@ -214,7 +214,7 @@ export const projects: readonly Project[] = [
     description:
       "Whether one product is actually lower-impact, and which stage of its life makes the gap.",
     topics: ["erp"],
-    liveUrl: "https://impact-compare.pages.dev",
+    liveUrl: "https://impact.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/impact-compare",
     image: "/cards/card-impact-compare.jpg",
     imageAlt:
@@ -225,7 +225,7 @@ export const projects: readonly Project[] = [
     name: "Keyword Tracker",
     description: "What if the rank table is the chart?",
     topics: ["tools"],
-    liveUrl: "https://keyword-tracker-b3d.pages.dev",
+    liveUrl: "https://keywords.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/keyword-tracker",
     image: "/cards/card-keyword-tracker.jpg",
     imageAlt:
@@ -236,7 +236,7 @@ export const projects: readonly Project[] = [
     name: "Grocery first order",
     description: "What if a new customer saw the deal before building the cart?",
     topics: ["tools"],
-    liveUrl: "https://grocery-first-order-prototype.pages.dev",
+    liveUrl: "https://grocery.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/grocery-first-order-prototype",
     image: "/cards/card-grocery-first-order-prototype.jpg",
     imageAlt:
@@ -248,7 +248,7 @@ export const projects: readonly Project[] = [
     description:
       "File transfer where nothing leaves your machine until you press send.",
     topics: ["tools"],
-    liveUrl: "https://lade-3ev.pages.dev",
+    liveUrl: "https://lade.sergushkin.dev",
     repoUrl: "https://github.com/sergushkincom/lade",
     image: "/cards/card-lade.jpg",
     imageAlt:
