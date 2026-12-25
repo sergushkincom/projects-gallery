@@ -130,12 +130,10 @@
   }
   html {
     @apply font-sans;
-    scroll-padding-top: 10rem;
   }
   body {
     @apply bg-background text-foreground;
     padding-right: env(safe-area-inset-right);
-    padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     overflow-x: clip;
   }
@@ -207,8 +205,16 @@ html[data-query] [data-search-hide] {
   appearance: none;
 }
 
+.page-scroll {
+  scroll-padding-top: 10rem;
+}
+
+.site-footer {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 @media (pointer: fine) {
-  html {
+  .page-scroll {
     overscroll-behavior: none;
   }
 }
