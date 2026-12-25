@@ -5,15 +5,26 @@ const textLink =
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t">
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className="site-footer shrink-0 border-t bg-background">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-2 px-4 py-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <p className="tabular-nums">{projects.length} live prototypes</p>
-        <a
-          href="https://github.com/sergushkincom/sergushkincom#by-topic"
-          className={textLink}
+        <nav
+          aria-label="About this gallery"
+          className="flex flex-wrap items-center gap-x-4 gap-y-1"
         >
-          Topics from the profile
-        </a>
+          <a
+            href="https://github.com/sergushkincom/sergushkincom#by-topic"
+            className={textLink}
+          >
+            Topics from the profile
+          </a>
+          <a href="https://github.com/sergushkincom" className={textLink}>
+            GitHub
+          </a>
+          <a href="https://sergushkin.dev" className={textLink}>
+            Built by Denys Sergushkin
+          </a>
+        </nav>
       </div>
     </footer>
   );

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Footer } from "@/components/footer";
 import { ProjectPoster } from "@/components/project-poster";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
@@ -91,13 +90,12 @@ export default function Page({ params }: Props) {
       <main
         id="prototype"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-8 sm:px-6 sm:pt-12"
+        className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-8 pb-8 sm:px-6 sm:pt-12"
       >
         <Suspense fallback={<div className="min-h-[70vh]" />}>
           <ProjectBody params={params} />
         </Suspense>
       </main>
-      <Footer />
     </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Newsreader } from "next/font/google";
 import Script from "next/script";
+import { Footer } from "@/components/footer";
+import { ScrollReset } from "@/components/scroll-reset";
 import { ThemeProvider } from "@/components/theme-provider";
 import { topics } from "@/data/projects";
 import { getSiteUrl, siteDescription, siteName } from "@/lib/site";
@@ -91,15 +93,23 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${serif.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} h-dvh overflow-hidden antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex h-dvh flex-col overflow-hidden">
         <Script
           id="topic-filter-boot"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: filterBoot }}
         />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div id="page-scroll" className="page-scroll min-h-0 flex-1 overflow-y-auto">
+              {children}
+            </div>
+            <Footer />
+          </div>
+          <ScrollReset />
+        </ThemeProvider>
         <script dangerouslySetInnerHTML={{ __html: searchBoot }} />
       </body>
     </html>

@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { Footer } from "@/components/footer";
 import { Gallery, GalleryFallback } from "@/components/gallery";
 import { Header } from "@/components/header";
 import { projectPath, projects } from "@/data/projects";
@@ -47,13 +46,12 @@ export default function Page() {
       <main
         id="prototypes"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-6 sm:px-6"
+        className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-6 pb-8 sm:px-6"
       >
         <Suspense fallback={<GalleryFallback />}>
           <Gallery />
         </Suspense>
       </main>
-      <Footer />
     </>
   );
 }
