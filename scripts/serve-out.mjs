@@ -23,6 +23,7 @@ const types = {
   ".webp": "image/webp",
   ".avif": "image/avif",
   ".gif": "image/gif",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
@@ -71,7 +72,46 @@ const server = createServer((request, response) => {
     return;
   }
   const type = types[extname(file)] ?? "application/octet-stream";
-  response.writeHead(200, { "Content-Type": type });
+  const size = statSync(file).size;
+  const range = request.headers.range;
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (!match) {
+      response.writeHead(416, {
+        "Content-Range": `bytes */${size}`,
+        "Accept-Ranges": "bytes",
+      });
+      response.end();
+      return;
+    }
+    const start = match[1] ? Number(match[1]) : 0;
+    const end = match[2] ? Number(match[2]) : size - 1;
+    if (start >= size || end >= size || start > end) {
+      response.writeHead(416, {
+        "Content-Range": `bytes */${size}`,
+        "Accept-Ranges": "bytes",
+      });
+      response.end();
+      return;
+    }
+    response.writeHead(206, {
+      "Content-Type": type,
+      "Content-Length": end - start + 1,
+      "Content-Range": `bytes ${start}-${end}/${size}`,
+      "Accept-Ranges": "bytes",
+    });
+    if (request.method === "HEAD") {
+      response.end();
+      return;
+    }
+    createReadStream(file, { start, end }).pipe(response);
+    return;
+  }
+  response.writeHead(200, {
+    "Content-Type": type,
+    "Content-Length": size,
+    "Accept-Ranges": "bytes",
+  });
   if (request.method === "HEAD") {
     response.end();
     return;

@@ -20,6 +20,7 @@ export type Project = {
   repoUrl: string;
   image: string;
   imageAlt: string;
+  preview?: string;
 };
 
 const topicIds = new Set<string>(topics.map((topic) => topic.id));
@@ -104,6 +105,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-agentic-ui.jpg",
     imageAlt:
       "Live screen of agentic-ui: a confidence bar and a cost-centre field a person can take back.",
+    preview: "/previews/preview-agentic-ui.mp4",
   },
   {
     slug: "battery-because",
@@ -115,6 +117,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-battery-because.jpg",
     imageAlt:
       "Live screen of Because: a battery revenue chart with the sentences that use those figures.",
+    preview: "/previews/preview-battery-because.mp4",
   },
   {
     slug: "workflow-canvas",
@@ -126,6 +129,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-workflow-canvas.jpg",
     imageAlt:
       "Live screen of Workflow canvas: a flow that stops on an unsure step and asks.",
+    preview: "/previews/preview-workflow-canvas.mp4",
   },
   {
     slug: "knowledge-atlas",
@@ -138,6 +142,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-knowledge-atlas.jpg",
     imageAlt:
       "Live screen of Knowledge Atlas: a graph of notes with the uncertain links marked.",
+    preview: "/previews/preview-knowledge-atlas.mp4",
   },
   {
     slug: "permission-rings",
@@ -149,6 +154,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-permission-rings.jpg",
     imageAlt:
       "Live screen of Permission rings: people arranged in rings around a scheduling agent.",
+    preview: "/previews/preview-permission-rings.mp4",
   },
   {
     slug: "agentic-ux-lab",
@@ -160,6 +166,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-agentic-ux-lab.jpg",
     imageAlt:
       "Live screen of Agentic UX Lab: a light settings panel beside a dark session view.",
+    preview: "/previews/preview-agentic-ux-lab.mp4",
   },
   {
     slug: "world-parts",
@@ -171,6 +178,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-world-parts.jpg",
     imageAlt:
       "Live screen of World Parts: a factory room with a pump marked and a parts list.",
+    preview: "/previews/preview-world-parts.mp4",
   },
   {
     slug: "redline-supply",
@@ -183,6 +191,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-redline-supply.jpg",
     imageAlt:
       "Live screen of Redline Supply: a supplier answer beside the current value, with a source and a yes or no.",
+    preview: "/previews/preview-redline-supply.mp4",
   },
   {
     slug: "erp-navigation-concept",
@@ -195,6 +204,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-erp-navigation-concept.jpg",
     imageAlt:
       "Live screen of ERP navigation: one screen with six navigation layers sharing one rule.",
+    preview: "/previews/preview-erp-navigation-concept.mp4",
   },
   {
     slug: "funding-radar",
@@ -207,6 +217,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-funding-radar.jpg",
     imageAlt:
       "Live screen of Funding radar: a scatter of Munich startups by raise and open roles.",
+    preview: "/previews/preview-funding-radar.mp4",
   },
   {
     slug: "impact-compare",
@@ -219,6 +230,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-impact-compare.jpg",
     imageAlt:
       "Screenshot of Relative comparing Nordic C30/37 ready-mix concrete, with warming, energy, and water figures.",
+    preview: "/previews/preview-impact-compare.mp4",
   },
   {
     slug: "keyword-tracker",
@@ -230,6 +242,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-keyword-tracker.jpg",
     imageAlt:
       "Screenshot of Keyword Tracker, a rank table drawn as colored bars across days.",
+    preview: "/previews/preview-keyword-tracker.mp4",
   },
   {
     slug: "grocery-first-order-prototype",
@@ -241,6 +254,7 @@ export const projects: readonly Project[] = [
     image: "/cards/card-grocery-first-order-prototype.jpg",
     imageAlt:
       "Screenshot of the grocery prototype with a first-order credit offer before the cart.",
+    preview: "/previews/preview-grocery-first-order-prototype.mp4",
   },
   {
     slug: "lade",

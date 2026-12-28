@@ -16,6 +16,7 @@ Denys, and anyone who wants to open a prototype instead of reading a list: hirin
 - Instant search next to the filters. `/` focuses the field. Escape clears the query, then leaves the field. Matching text in the name and description is marked on the cards. The grid reflows as results change, and the count updates at once. If nothing matches, Reset filters clears the search and the topics.
 - The selected filter is a pill that slides from chip to chip. The slide is instant when the visitor prefers reduced motion.
 - On hover or keyboard focus the card strip slides up over the one-line description and topic dots, and the image scales slightly. Touch screens leave the description visible. Motion turns off when the visitor prefers reduced motion.
+- On hover or keyboard focus the still crossfades into a short looping demo of that prototype, then returns to the still when the pointer or focus leaves. The clip loads only then, not on page load. Touch screens and reduced motion keep the still. Lade stays a still because it has no demo recording.
 - The README opens with a still of the gallery and a short clip of the topic filters.
 - Each prototype has a page at `/p/<slug>`. The gallery card opens it. The live demo and the repository stay on the card and on the page.
 - Sharing a project link uses that prototype’s card as the Open Graph and Twitter image. The home page uses the static card at `/og-cover.png`.

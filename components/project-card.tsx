@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon, GitBranchIcon } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "cn";
 import {
   projectPath,
@@ -12,6 +13,7 @@ import {
 } from "@/data/projects";
 import { HighlightText } from "@/components/highlight-text";
 import { ProjectPoster } from "@/components/project-poster";
+import { ProjectPreview } from "@/components/project-preview";
 import { Button } from "@/components/ui/button";
 
 const iconButton =
@@ -31,6 +33,17 @@ function topicMatches(topic: TopicId, query: string) {
   return tokens.some((token) => haystack.includes(token));
 }
 
+function canPlayPreview() {
+  return (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function cardIsActive(card: HTMLElement) {
+  return Boolean(card.matches(":hover") || card.querySelector(":focus-visible"));
+}
+
 export function ProjectCard({
   project,
   priority,
@@ -40,17 +53,59 @@ export function ProjectCard({
   priority: boolean;
   query: string;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
+  const [previewActive, setPreviewActive] = useState(false);
+  const [previewMounted, setPreviewMounted] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || !project.preview) return;
+
+    const sync = () => {
+      requestAnimationFrame(() => {
+        const on = canPlayPreview() && cardIsActive(card);
+        if (on) setPreviewMounted(true);
+        setPreviewActive(on);
+      });
+    };
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    card.addEventListener("pointerenter", sync);
+    card.addEventListener("pointerleave", sync);
+    card.addEventListener("focusin", sync);
+    card.addEventListener("focusout", sync);
+    motion.addEventListener("change", sync);
+    pointer.addEventListener("change", sync);
+
+    return () => {
+      card.removeEventListener("pointerenter", sync);
+      card.removeEventListener("pointerleave", sync);
+      card.removeEventListener("focusin", sync);
+      card.removeEventListener("focusout", sync);
+      motion.removeEventListener("change", sync);
+      pointer.removeEventListener("change", sync);
+    };
+  }, [project.preview]);
+
   return (
     <article
+      ref={cardRef}
       className="project-card group/card relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10"
       data-query={query.trim() ? "" : undefined}
     >
-      <ProjectPoster
-        project={project}
-        priority={priority}
-        sizes="(min-width: 768px) 42rem, 100vw"
-        className="project-card-image"
-      />
+      <div className="project-card-media relative overflow-hidden rounded-xl">
+        <ProjectPoster
+          project={project}
+          priority={priority}
+          sizes="(min-width: 768px) 42rem, 100vw"
+          className="project-card-image"
+        />
+        {project.preview && previewMounted ? (
+          <ProjectPreview src={project.preview} active={previewActive} />
+        ) : null}
+      </div>
       <Link
         href={projectPath(project.slug)}
         prefetch={true}
