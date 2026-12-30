@@ -2,7 +2,7 @@
 
 Live: https://projects.sergushkin.dev
 
-A single page of Denys Sergushkin’s live prototypes. The topics are the same groups as on the [profile README](https://github.com/sergushkincom/sergushkincom#by-topic). Pick one or more, or search by name, description, or topic. The address bar keeps the choice. Press `/` to jump to search.
+A single page of Denys Sergushkin’s live prototypes. The topics are the same groups as on the [profile README](https://github.com/sergushkincom/sergushkincom#by-topic). Pick one or more, or search by name, description, or topic. The address bar keeps the choice. Press `/` to jump to search. Surprise me shuffles the visible cards, then one prototype comes into focus with an Open button. Reduced motion skips the shuffle.
 
 ![The gallery, with the topic filters and the first prototypes](docs/media/gallery.png)
 

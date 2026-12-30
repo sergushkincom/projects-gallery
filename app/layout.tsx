@@ -84,6 +84,8 @@ const filterBoot = `(function(){try{var ok=${allowedTopics};var picked=[];var al
 
 const searchBoot = `(function(){try{var q=(new URLSearchParams(location.search).get("q")||"").trim().toLowerCase();if(!q)return;var tokens=q.split(/\\s+/).filter(Boolean);if(!tokens.length)return;document.documentElement.setAttribute("data-query","1");var cards=document.querySelectorAll("[data-search]");for(var i=0;i<cards.length;i++){var hay=cards[i].getAttribute("data-search")||"";var match=true;for(var t=0;t<tokens.length;t++){if(hay.indexOf(tokens[t])<0){match=false;break}}if(!match)cards[i].setAttribute("data-search-hide","")}}catch(e){}})();`;
 
+const pickBoot = `(function(){try{var p=(new URLSearchParams(location.search).get("pick")||"").trim();if(!p)return;document.documentElement.setAttribute("data-pick",p);var cards=document.querySelectorAll("[data-slug]");for(var i=0;i<cards.length;i++){if(cards[i].getAttribute("data-slug")===p){cards[i].setAttribute("data-picked","");var card=cards[i].querySelector(".project-card");if(card)card.setAttribute("data-picked","")}else{var other=cards[i].querySelector(".project-card");if(other)other.setAttribute("data-dimmed","")}}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -111,6 +113,7 @@ export default function RootLayout({
           <ScrollReset />
         </ThemeProvider>
         <script dangerouslySetInnerHTML={{ __html: searchBoot }} />
+        <script dangerouslySetInnerHTML={{ __html: pickBoot }} />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon, GitBranchIcon } from "lucide-react";
 import Link from "next/link";
+import type { Ref } from "react";
 import { cn } from "cn";
 import {
   projectPath,
@@ -13,6 +14,9 @@ import {
 import { HighlightText } from "@/components/highlight-text";
 import { ProjectPoster } from "@/components/project-poster";
 import { Button } from "@/components/ui/button";
+
+const openLink =
+  "inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-3.5 text-sm font-medium text-black outline-none hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const iconButton =
   "size-7 border-white/55 bg-black/40 text-white hover:bg-black/60 focus-visible:ring-white";
@@ -35,15 +39,23 @@ export function ProjectCard({
   project,
   priority,
   query,
+  picked = false,
+  dimmed = false,
+  openRef,
 }: {
   project: Project;
   priority: boolean;
   query: string;
+  picked?: boolean;
+  dimmed?: boolean;
+  openRef?: Ref<HTMLAnchorElement>;
 }) {
   return (
     <article
       className="project-card group/card relative overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10"
       data-query={query.trim() ? "" : undefined}
+      data-picked={picked ? "" : undefined}
+      data-dimmed={dimmed ? "" : undefined}
     >
       <ProjectPoster
         project={project}
@@ -58,6 +70,23 @@ export function ProjectCard({
       >
         <span className="sr-only">{project.name}</span>
       </Link>
+      {picked ? (
+        <div className="absolute top-3 right-3 z-30 flex items-center gap-2">
+          <span className="rounded-md bg-black/70 px-2 py-1 text-xs font-medium text-white">
+            Picked
+          </span>
+          <Link
+            ref={openRef}
+            href={projectPath(project.slug)}
+            prefetch={true}
+            data-surprise-open=""
+            className={openLink}
+          >
+            Open
+            <span className="sr-only"> {project.name}</span>
+          </Link>
+        </div>
+      ) : null}
       <div className="project-card-strip pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-black text-white">
         <div className="flex h-(--project-card-bar) items-center gap-1.5 px-2.5">
           <h2 className="min-w-0 flex-1 truncate text-xs font-medium" translate="no">
