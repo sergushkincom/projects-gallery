@@ -21,10 +21,12 @@ export function GallerySearch({
   value,
   onChange,
   inputRef,
+  className,
 }: {
   value: string;
   onChange: (value: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;
+  className?: string;
 }) {
   useEffect(() => {
     function onKey(event: globalThis.KeyboardEvent) {
@@ -50,7 +52,7 @@ export function GallerySearch({
   }
 
   return (
-    <div className="w-full sm:w-64 sm:shrink-0">
+    <div className={className ?? "w-full sm:w-64 sm:shrink-0"}>
       <label htmlFor="gallery-search" className="sr-only">
         Search prototypes
       </label>

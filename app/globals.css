@@ -278,9 +278,24 @@ html[data-query] [data-search-hide] {
   }
 }
 
-.project-card:has(.project-card-link:focus-visible) {
+.project-card:has(.project-card-link:focus-visible),
+.project-card[data-picked] {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
+}
+
+.project-card[data-dimmed] {
+  opacity: 0.42;
+}
+
+.project-card[data-picked] .project-card-strip {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition: opacity 220ms ease-out;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -433,7 +448,8 @@ html[data-query] [data-search-hide] {
     forced-color-adjust: none;
   }
 
-  .project-card:has(.project-card-link:focus-visible) {
+  .project-card:has(.project-card-link:focus-visible),
+  .project-card[data-picked] {
     outline: 2px solid Highlight;
   }
 }
