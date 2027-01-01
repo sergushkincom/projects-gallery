@@ -13,7 +13,7 @@ import {
 } from "@/data/projects";
 import { HighlightText } from "@/components/highlight-text";
 import { ProjectPoster } from "@/components/project-poster";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 const openLink =
   "inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-3.5 text-sm font-medium text-black outline-none hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -93,30 +93,24 @@ export function ProjectCard({
             <HighlightText text={project.name} query={query} />
           </h2>
           <div className="pointer-events-auto flex items-center gap-1.5">
-            <Button
-              nativeButton={false}
-              variant="outline"
-              size="icon"
-              className={iconButton}
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "icon" }), iconButton)}
               aria-label={`${project.name} live demo, opens in a new tab`}
-              render={
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" />
-              }
             >
               <ArrowUpRightIcon aria-hidden="true" />
-            </Button>
-            <Button
-              nativeButton={false}
-              variant="outline"
-              size="icon"
-              className={iconButton}
+            </a>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "icon" }), iconButton)}
               aria-label={`${project.name} repository, opens in a new tab`}
-              render={
-                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" />
-              }
             >
               <GitBranchIcon aria-hidden="true" />
-            </Button>
+            </a>
           </div>
         </div>
         <div className="flex items-center gap-2 px-2.5 pt-0.5 pb-2.5">
