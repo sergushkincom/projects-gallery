@@ -25,7 +25,7 @@ Request the live URL. Keep it only when the final response is 200. Skip healthca
 
 ## Checks
 
-`npm run typecheck`, `npm run lint`, and `npm run build`.
+`npm run typecheck`, `npm run lint`, `npm run build`, and then `npm run test:e2e`.
 
 ## Look
 
