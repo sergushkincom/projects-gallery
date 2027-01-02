@@ -6,7 +6,8 @@ import { Suspense } from "react";
 import { ProjectPoster } from "@/components/project-poster";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
 import {
   cardSize,
   getProject,
@@ -152,31 +153,26 @@ async function ProjectBody({ params }: Props) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button
-              nativeButton={false}
-              size="lg"
-              className="min-h-11"
-              render={
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" />
-              }
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "lg" }), "min-h-11")}
             >
               Live demo
               <span className="sr-only"> (opens in a new tab)</span>
               <ArrowUpRightIcon data-icon="inline-end" aria-hidden="true" />
-            </Button>
-            <Button
-              nativeButton={false}
-              variant="outline"
-              size="lg"
-              className="min-h-11"
-              render={
-                <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" />
-              }
+            </a>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "min-h-11")}
             >
               <GitBranchIcon data-icon="inline-start" aria-hidden="true" />
               Repository
               <span className="sr-only"> (opens in a new tab)</span>
-            </Button>
+            </a>
           </div>
         </div>
         <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
