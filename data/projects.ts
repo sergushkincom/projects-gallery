@@ -125,7 +125,7 @@ export const projects: readonly Project[] = [
     repoUrl: "https://github.com/sergushkincom/workflow-canvas",
     image: "/cards/card-workflow-canvas.jpg",
     imageAlt:
-      "Live screen of Workflow canvas: a flow that stops on an unsure step and asks.",
+      "Live screen of Workflow canvas: a template picker that shows where the flow asks a person.",
   },
   {
     slug: "knowledge-atlas",
@@ -182,7 +182,7 @@ export const projects: readonly Project[] = [
     repoUrl: "https://github.com/sergushkincom/redline-supply",
     image: "/cards/card-redline-supply.jpg",
     imageAlt:
-      "Live screen of Redline Supply: a supplier answer beside the current value, with a source and a yes or no.",
+      "Live screen of Redline Supply: a home page drawn as a paper worksheet, with a two-week timeline of deadlines.",
   },
   {
     slug: "erp-navigation-concept",
@@ -206,7 +206,7 @@ export const projects: readonly Project[] = [
     repoUrl: "https://github.com/sergushkincom/funding-radar",
     image: "/cards/card-funding-radar.jpg",
     imageAlt:
-      "Live screen of Funding radar: a scatter of Munich startups by raise and open roles.",
+      "Live screen of Funding radar: a scatter of startups by funding date and chance, with open roles as numbers.",
   },
   {
     slug: "impact-compare",
@@ -229,7 +229,7 @@ export const projects: readonly Project[] = [
     repoUrl: "https://github.com/sergushkincom/keyword-tracker",
     image: "/cards/card-keyword-tracker.jpg",
     imageAlt:
-      "Screenshot of Keyword Tracker, a rank table drawn as colored bars across days.",
+      "Screenshot of Keyword Tracker, a rank table drawn as black dots across days, larger for a better position.",
   },
   {
     slug: "grocery-first-order-prototype",
